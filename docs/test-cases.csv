@@ -1,0 +1,26 @@
+ID,Area,Precondition,Steps,Expected result,Initial,Retest,Regression,Pytest node ID
+TC-001,Authentication,Login page,Submit public demo credentials,Dashboard heading appears,Passed,—,Passed,tests/test_login.py::test_valid_login
+TC-002,Authentication,Login page,Submit demo username and altered password,Invalid credentials alert,Passed,—,Passed,tests/test_login.py::test_invalid_credentials
+TC-003,Authentication,Login page,Leave username empty and submit,Required appears only for username,Passed,—,Passed,tests/test_login.py::test_required_fields[missing-username]
+TC-004,Authentication,Login page,Leave password empty and submit,Required appears only for password,Passed,—,Passed,tests/test_login.py::test_required_fields[missing-password]
+TC-005,Authentication,Login page,Submit the empty form,Both fields show Required,Passed,—,Passed,tests/test_login.py::test_required_fields[both-empty]
+TC-006,Authentication,Login page,Log in and choose Logout,Login URL and both inputs return,Passed,—,Passed,tests/test_login.py::test_logout
+TC-007,PIM,"Signed in, Dashboard open",Navigate to PIM,Employee Information filter opens,Passed,—,Passed,tests/test_pim.py::test_tc_007_navigate_to_pim
+TC-008,PIM,"Signed in, PIM open",Open Add Employee,Form heading and both name inputs appear,Passed,—,Passed,tests/test_pim.py::test_tc_008_open_add_employee
+TC-009,PIM,"Signed in, Add Employee open",Omit first name and select Save,Only first name shows Required,Passed,—,Passed,tests/test_pim.py::test_required_names[TC-009]
+TC-010,PIM,"Signed in, Add Employee open",Omit last name and select Save,Only last name shows Required,Passed,—,Passed,tests/test_pim.py::test_required_names[TC-010]
+TC-011,PIM,"Signed in, Add Employee open",Omit both names and select Save,Both name fields show Required,Passed,—,Passed,tests/test_pim.py::test_required_names[TC-011]
+TC-012,PIM,"Signed in, Add Employee open",Save a unique synthetic employee,Personal Details shows the submitted ID and names,Passed,—,Passed,tests/test_pim.py::test_tc_012_create_employee
+TC-013,PIM,"Signed in, Add Employee open","Save a new synthetic employee, open Employee List and search by its ID",Exactly one row matches the ID and both names,Passed,—,Passed,tests/test_pim.py::test_tc_013_search_created_employee
+TC-014,PIM,"Signed in, PIM open",Search for a random unused ZZ-prefixed ID,No rows and No Records Found,Passed,—,Passed,tests/test_pim.py::test_tc_014_search_unknown_id
+TC-015,Navigation,"Signed in, Dashboard open",Open Admin,Admin heading and admin URL path,Passed,—,Passed,tests/test_navigation.py::test_open_module[TC-015-Admin]
+TC-016,Navigation,"Signed in, Dashboard open",Open Leave,Leave heading and leave URL path,Failed,Passed,Passed,tests/test_navigation.py::test_open_module[TC-016-Leave]
+TC-017,Navigation,"Signed in, Dashboard open",Open Time,Time heading and time URL path,Passed,—,Passed,tests/test_navigation.py::test_open_module[TC-017-Time]
+TC-018,Navigation,"Signed in, Dashboard open",Open Recruitment,Recruitment heading and recruitment URL path,Passed,—,Passed,tests/test_navigation.py::test_open_module[TC-018-Recruitment]
+TC-019,Navigation,"Signed in, Dashboard open",Open Directory,Directory heading and directory URL path,Passed,—,Passed,tests/test_navigation.py::test_open_module[TC-019-Directory]
+TC-020,Navigation,"Signed in, Dashboard open",Open Directory and select Dashboard,"Directory opens first, then Dashboard heading and dashboard index URL",Failed,Passed,Passed,tests/test_navigation.py::test_tc_020_return_to_dashboard
+TC-021,Navigation,"Signed in, Dashboard open",Search the sidebar for Direc,"Admin and Directory initially visible, only Directory remains",Passed,—,Passed,tests/test_navigation.py::test_tc_021_sidebar_search
+TC-022,Session,Login page,Enter a dummy password without submitting,Field accepts the sample and uses the browser's password input type,Passed,—,Passed,tests/test_session.py::test_tc_022_password_masking
+TC-023,Session,Login page,Open Forgot Password,"Reset Password heading, cancel button and reset request page URL",Passed,—,Passed,tests/test_session.py::test_tc_023_open_forgot_password
+TC-024,Session,Login page,Open Forgot Password and select Cancel,"Login URL, username and password inputs return",Passed,—,Passed,tests/test_session.py::test_tc_024_cancel_reset
+TC-025,Session,Fresh logged-out browser,Request the Dashboard URL directly before login,Redirect to login with both credential inputs visible,Passed,—,Passed,tests/test_session.py::test_tc_025_logged_out_dashboard_access

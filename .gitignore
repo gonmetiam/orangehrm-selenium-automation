@@ -1,0 +1,24 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Selenium metadata
+se-metadata.json
+
+# IDE settings
+.vscode/
+
+# Private configuration
+.env
+.env.*
+private-evidence/
+
+# Temporary files
+*.log
+Thumbs.db
+.DS_Store
